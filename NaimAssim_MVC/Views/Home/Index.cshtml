@@ -1,0 +1,77 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<h1 class="h3 mb-3">Bonjour @User.Identity?.Name</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted">Produits</div>
+            <div class="fs-3 fw-semibold">@Model.NombreProduits</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted">Clients</div>
+            <div class="fs-3 fw-semibold">@Model.NombreClients</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted">Commandes</div>
+            <div class="fs-3 fw-semibold">@Model.NombreCommandes</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted">Chiffre d'affaires</div>
+            <div class="fs-3 fw-semibold">@Model.ChiffreAffaires.ToString("N2") DH</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <h2 class="h5">Stock faible (5 ou moins)</h2>
+        @if (Model.StockFaible.Count == 0)
+        {
+            <p class="text-muted">Aucun produit en stock faible.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var p in Model.StockFaible)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        @p.Nom <span class="badge text-bg-danger">@p.QuantiteStock</span>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+    <div class="col-lg-7">
+        <h2 class="h5">Dernières commandes</h2>
+        @if (Model.DernieresCommandes.Count == 0)
+        {
+            <p class="text-muted">Aucune commande.</p>
+        }
+        else
+        {
+            <table class="table bg-white">
+                <tbody>
+                @foreach (var c in Model.DernieresCommandes)
+                {
+                <tr>
+                    <td><a asp-controller="Commandes" asp-action="Details" asp-route-id="@c.Id">N° @c.Id</a></td>
+                    <td>@c.DateCommande.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@c.Client?.Nom</td>
+                    <td class="text-end">@c.Total.ToString("N2") DH</td>
+                </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

@@ -1,0 +1,70 @@
+﻿@model Commande
+@{
+    ViewData["Title"] = $"Commande N° {Model.Id}";
+}
+
+<h1 class="h3">Commande N° @Model.Id</h1>
+<p class="text-muted">
+    Client : @Model.Client?.Nom, le @Model.DateCommande.ToString("dd/MM/yyyy HH:mm"),
+    enregistrée par @Model.Utilisateur?.NomComplet
+</p>
+
+<form asp-action="AjouterLigne" asp-route-id="@Model.Id" method="post" class="row g-2 align-items-end mb-4">
+    <div class="col-md-6">
+        <label for="produitId" class="form-label">Produit</label>
+        <select id="produitId" name="produitId" asp-items="ViewBag.Produits" class="form-select" required>
+            <option value="">Choisir un produit</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="quantite" class="form-label">Quantité</label>
+        <input id="quantite" name="quantite" type="number" min="1" value="1" class="form-control" required />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Ajouter à la commande</button>
+    </div>
+</form>
+
+@if (Model.LignesCommande.Count == 0)
+{
+    <p class="text-muted">Aucun produit dans cette commande.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle bg-white">
+            <thead>
+                <tr>
+                    <th>Produit</th><th class="text-end">Prix</th><th class="text-end">Quantité</th>
+                    <th class="text-end">Sous-total</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var l in Model.LignesCommande)
+            {
+                <tr>
+                    <td>@l.Produit?.Nom</td>
+                    <td class="text-end">@l.PrixUnitaire.ToString("N2") DH</td>
+                    <td class="text-end">@l.Quantite</td>
+                    <td class="text-end">@((l.Quantite * l.PrixUnitaire).ToString("N2")) DH</td>
+                    <td class="text-end">
+                        <form asp-action="SupprimerLigne" asp-route-id="@Model.Id" method="post">
+                            <input type="hidden" name="ligneId" value="@l.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="3" class="text-end">Total</th>
+                    <th class="text-end">@Model.Total.ToString("N2") DH</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary">Retour aux commandes</a>
