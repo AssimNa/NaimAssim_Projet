@@ -3,10 +3,10 @@
     ViewData["Title"] = "Nouvelle commande";
 }
 
-<div class="row justify-content-center">
+<div class="row">
     <div class="col-md-8 col-lg-6">
         <h1 class="h3 mb-3">Nouvelle commande</h1>
-        <form asp-action="Create" method="post">
+        <form asp-action="Create" method="post" class="panneau">
             <div class="mb-3">
                 <label asp-for="ClientId" class="form-label"></label>
                 <select asp-for="ClientId" asp-items="ViewBag.Clients" class="form-select">

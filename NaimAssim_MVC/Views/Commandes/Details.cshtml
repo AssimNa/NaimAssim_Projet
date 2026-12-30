@@ -9,19 +9,21 @@
     enregistrée par @Model.Utilisateur?.NomComplet
 </p>
 
-<form asp-action="AjouterLigne" asp-route-id="@Model.Id" method="post" class="row g-2 align-items-end mb-4">
-    <div class="col-md-6">
-        <label for="produitId" class="form-label">Produit</label>
-        <select id="produitId" name="produitId" asp-items="ViewBag.Produits" class="form-select" required>
-            <option value="">Choisir un produit</option>
-        </select>
-    </div>
-    <div class="col-md-3">
-        <label for="quantite" class="form-label">Quantité</label>
-        <input id="quantite" name="quantite" type="number" min="1" value="1" class="form-control" required />
-    </div>
-    <div class="col-md-3">
-        <button type="submit" class="btn btn-primary w-100">Ajouter à la commande</button>
+<form asp-action="AjouterLigne" asp-route-id="@Model.Id" method="post" class="panneau mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+            <label for="produitId" class="form-label">Produit</label>
+            <select id="produitId" name="produitId" asp-items="ViewBag.Produits" class="form-select" required>
+                <option value="">Choisir un produit</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="quantite" class="form-label">Quantité</label>
+            <input id="quantite" name="quantite" type="number" min="1" value="1" class="form-control" required />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Ajouter à la commande</button>
+        </div>
     </div>
 </form>
 
@@ -31,8 +33,8 @@
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table align-middle bg-white">
+    <div class="table-responsive panneau">
+        <table class="table align-middle">
             <thead>
                 <tr>
                     <th>Produit</th><th class="text-end">Prix</th><th class="text-end">Quantité</th>
@@ -67,4 +69,4 @@ else
     </div>
 }
 
-<a asp-action="Index" class="btn btn-outline-secondary">Retour aux commandes</a>
+<a asp-action="Index" class="btn btn-outline-secondary mt-4">Retour aux commandes</a>

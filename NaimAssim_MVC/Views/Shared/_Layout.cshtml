@@ -1,4 +1,11 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var connecte = User.Identity?.IsAuthenticated == true;
+
+    // Met en évidence la page ouverte dans le menu
+    string Actif(string controleur) =>
+        controleur == (string?)ViewContext.RouteData.Values["controller"] ? "actif" : "";
+}
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
@@ -6,75 +13,81 @@
     <title>@ViewData["Title"] - Gestion de Stock</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/NaimAssim_MVC.styles.css" asp-append-version="true" />
 </head>
-<body class="bg-light">
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Gestion de Stock</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Home" asp-action="Index">Accueil</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Produits" asp-action="Index">Produits</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Clients" asp-action="Index">Clients</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Commandes" asp-action="Index">Commandes</a>
-                            </li>
-                            @if (User.IsInRole("Admin"))
-                            {
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Categories" asp-action="Index">Catégories</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Fournisseurs" asp-action="Index">Fournisseurs</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Utilisateurs" asp-action="Index">Utilisateurs</a>
-                                </li>
-                            }
-                        </ul>
-                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-flex align-items-center gap-2">
-                            <span class="navbar-text">@User.Identity.Name</span>
-                            <button type="submit" class="btn btn-sm btn-outline-light">Déconnexion</button>
-                        </form>
-                    }
-                </div>
+<body>
+@if (connecte)
+{
+    <div class="barre-mobile">
+        <a class="marque" asp-controller="Home" asp-action="Index">Gestion de Stock</a>
+        <button class="btn btn-outline-light" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu"
+                aria-controls="menu" aria-label="Ouvrir le menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <div class="app">
+        <nav class="menu offcanvas-lg offcanvas-start" id="menu" tabindex="-1" aria-label="Menu principal">
+            <div class="menu-contenu">
+                <a class="marque" asp-controller="Home" asp-action="Index">Gestion de Stock</a>
+                <ul class="menu-liens">
+                    <li><a class="@Actif("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2" aria-hidden="true"></i>Accueil</a></li>
+                    <li><a class="@Actif("Produits")" asp-controller="Produits" asp-action="Index"><i class="bi bi-box-seam" aria-hidden="true"></i>Produits</a></li>
+                    <li><a class="@Actif("Commandes")" asp-controller="Commandes" asp-action="Index"><i class="bi bi-receipt" aria-hidden="true"></i>Commandes</a></li>
+                    <li><a class="@Actif("Clients")" asp-controller="Clients" asp-action="Index"><i class="bi bi-people" aria-hidden="true"></i>Clients</a></li>
+                </ul>
+                @if (User.IsInRole("Admin"))
+                {
+                    <ul class="menu-liens">
+                        <li><a class="@Actif("Categories")" asp-controller="Categories" asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i>Catégories</a></li>
+                        <li><a class="@Actif("Fournisseurs")" asp-controller="Fournisseurs" asp-action="Index"><i class="bi bi-truck" aria-hidden="true"></i>Fournisseurs</a></li>
+                        <li><a class="@Actif("Utilisateurs")" asp-controller="Utilisateurs" asp-action="Index"><i class="bi bi-person-gear" aria-hidden="true"></i>Utilisateurs</a></li>
+                    </ul>
+                }
+                <form class="menu-compte" asp-controller="Account" asp-action="Logout" method="post">
+                    <strong>@User.Identity?.Name</strong>
+                    <span>@(User.IsInRole("Admin") ? "Admin" : "Employé")</span>
+                    <button type="submit" class="btn btn-sm btn-outline-light">Déconnexion</button>
+                </form>
             </div>
         </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+        <div class="page">
+            <main>
+                @if (TempData["Succes"] is string succes)
+                {
+                    <div class="alert alert-success" role="status">@succes</div>
+                }
+                @if (TempData["Erreur"] is string erreur)
+                {
+                    <div class="alert alert-danger" role="alert">@erreur</div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+}
+else
+{
+    <div class="connexion">
+        <div class="connexion-rayon">
+            <a class="marque" asp-controller="Home" asp-action="Index">Gestion de Stock</a>
+            <partial name="_Rayonnage" />
+        </div>
+        <main>
             @if (TempData["Succes"] is string succes)
             {
-                <div class="alert alert-success">@succes</div>
+                <div class="alert alert-success" role="status">@succes</div>
             }
             @if (TempData["Erreur"] is string erreur)
             {
-                <div class="alert alert-danger">@erreur</div>
+                <div class="alert alert-danger" role="alert">@erreur</div>
             }
             @RenderBody()
         </main>
     </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Gestion de Stock
-        </div>
-    </footer>
+}
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
