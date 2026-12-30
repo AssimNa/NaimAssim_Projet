@@ -32,24 +32,33 @@
             <div class="menu-contenu">
                 <a class="marque" asp-controller="Home" asp-action="Index">Gestion de Stock</a>
                 <ul class="menu-liens">
-                    <li><a class="@Actif("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2" aria-hidden="true"></i>Accueil</a></li>
-                    <li><a class="@Actif("Produits")" asp-controller="Produits" asp-action="Index"><i class="bi bi-box-seam" aria-hidden="true"></i>Produits</a></li>
-                    <li><a class="@Actif("Commandes")" asp-controller="Commandes" asp-action="Index"><i class="bi bi-receipt" aria-hidden="true"></i>Commandes</a></li>
-                    <li><a class="@Actif("Clients")" asp-controller="Clients" asp-action="Index"><i class="bi bi-people" aria-hidden="true"></i>Clients</a></li>
+                    <li><a class="menu-lien @Actif("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2" aria-hidden="true"></i>Accueil</a></li>
+                    <li><a class="menu-lien @Actif("Produits")" asp-controller="Produits" asp-action="Index"><i class="bi bi-box-seam" aria-hidden="true"></i>Produits</a></li>
+                    <li><a class="menu-lien @Actif("Commandes")" asp-controller="Commandes" asp-action="Index"><i class="bi bi-receipt" aria-hidden="true"></i>Commandes</a></li>
+                    <li><a class="menu-lien @Actif("Clients")" asp-controller="Clients" asp-action="Index"><i class="bi bi-people" aria-hidden="true"></i>Clients</a></li>
                 </ul>
                 @if (User.IsInRole("Admin"))
                 {
                     <ul class="menu-liens">
-                        <li><a class="@Actif("Categories")" asp-controller="Categories" asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i>Catégories</a></li>
-                        <li><a class="@Actif("Fournisseurs")" asp-controller="Fournisseurs" asp-action="Index"><i class="bi bi-truck" aria-hidden="true"></i>Fournisseurs</a></li>
-                        <li><a class="@Actif("Utilisateurs")" asp-controller="Utilisateurs" asp-action="Index"><i class="bi bi-person-gear" aria-hidden="true"></i>Utilisateurs</a></li>
+                        <li><a class="menu-lien @Actif("Categories")" asp-controller="Categories" asp-action="Index"><i class="bi bi-tags" aria-hidden="true"></i>Catégories</a></li>
+                        <li><a class="menu-lien @Actif("Fournisseurs")" asp-controller="Fournisseurs" asp-action="Index"><i class="bi bi-truck" aria-hidden="true"></i>Fournisseurs</a></li>
+                        <li><a class="menu-lien @Actif("Utilisateurs")" asp-controller="Utilisateurs" asp-action="Index"><i class="bi bi-person-gear" aria-hidden="true"></i>Utilisateurs</a></li>
                     </ul>
                 }
-                <form class="menu-compte" asp-controller="Account" asp-action="Logout" method="post">
-                    <strong>@User.Identity?.Name</strong>
-                    <span>@(User.IsInRole("Admin") ? "Admin" : "Employé")</span>
-                    <button type="submit" class="btn btn-sm btn-outline-light">Déconnexion</button>
-                </form>
+                <div class="menu-compte">
+                    <div class="menu-profil">
+                        <strong>@User.Identity?.Name</strong>
+                        <span>@(User.IsInRole("Admin") ? "Admin" : "Employé")</span>
+                    </div>
+                    <a class="menu-lien @Actif("MonCompte")" asp-controller="MonCompte" asp-action="MotDePasse">
+                        <i class="bi bi-key" aria-hidden="true"></i>Mot de passe
+                    </a>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="menu-lien">
+                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>Déconnexion
+                        </button>
+                    </form>
+                </div>
             </div>
         </nav>
 

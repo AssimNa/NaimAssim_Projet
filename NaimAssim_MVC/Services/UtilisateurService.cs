@@ -70,6 +70,21 @@ public class UtilisateurService : IUtilisateurService
         return null;
     }
 
+    public async Task<string?> ChangerMotDePasseAsync(int id, string actuel, string nouveau)
+    {
+        var utilisateur = await _context.Utilisateurs.FindAsync(id);
+        if (utilisateur == null) return "Utilisateur introuvable.";
+
+        // Il faut connaître l'ancien mot de passe pour le changer
+        var resultat = _hasher.VerifyHashedPassword(utilisateur, utilisateur.MotDePasseHash, actuel);
+        if (resultat == PasswordVerificationResult.Failed)
+            return "Le mot de passe actuel est incorrect.";
+
+        utilisateur.MotDePasseHash = _hasher.HashPassword(utilisateur, nouveau);
+        await _context.SaveChangesAsync();
+        return null;
+    }
+
     public async Task<string?> SupprimerAsync(int id)
     {
         var utilisateur = await _context.Utilisateurs.FindAsync(id);

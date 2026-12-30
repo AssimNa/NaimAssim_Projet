@@ -3,10 +3,12 @@
     ViewData["Title"] = "Ajouter un utilisateur";
 }
 
-<div class="row">
-    <div class="col-md-6 col-lg-5">
-        <h1 class="h3 mb-3">Ajouter un utilisateur</h1>
-        <form asp-action="Create" method="post" class="panneau">
+<h1 class="h3 mb-3">Ajouter un utilisateur</h1>
+
+<div class="fiche panneau">
+    <partial name="_Aide" />
+    <form asp-action="Create" method="post">
+        <div class="champs">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
             <div class="mb-3">
                 <label asp-for="NomComplet" class="form-label"></label>
@@ -33,10 +35,10 @@
                 <select asp-for="RoleId" asp-items="ViewBag.Roles" class="form-select"></select>
                 <span asp-validation-for="RoleId" class="text-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Ajouter</button>
-            <a asp-action="Index" class="btn btn-link">Annuler</a>
-        </form>
-    </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+        <a asp-action="Index" class="btn btn-link">Annuler</a>
+    </form>
 </div>
 
 @section Scripts {

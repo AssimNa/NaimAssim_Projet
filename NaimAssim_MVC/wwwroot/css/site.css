@@ -60,22 +60,27 @@ h2, h2.h5 { font-size: 1.5rem; }
 
 .menu-liens { list-style: none; margin: 0; padding: 0; }
 .menu-liens + .menu-liens { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .16); }
-.menu-liens a {
+.menu-lien {
   display: flex;
   align-items: center;
   gap: .75rem;
+  width: 100%;
   padding: .625rem 1.5rem;
+  background: none;
+  border: 0;
   border-left: 4px solid transparent;
   color: #d3dff0;
   font-weight: 500;
+  text-align: left;
   text-decoration: none;
 }
-.menu-liens a:hover { color: #fff; background: rgba(255, 255, 255, .07); }
-.menu-liens a.actif { color: #fff; background: var(--montant-clair); border-left-color: var(--lisse); }
+.menu-lien:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+.menu-lien.actif { color: #fff; background: var(--montant-clair); border-left-color: var(--lisse); }
 
-.menu-compte { margin-top: auto; padding: 1rem 1.5rem 0; }
-.menu-compte strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
-.menu-compte span { display: block; margin-bottom: .75rem; color: #b9c9e0; }
+.menu-compte { margin-top: auto; padding-top: 1.5rem; }
+.menu-profil { margin-bottom: .5rem; padding: 1rem 1.5rem 0 calc(1.5rem + 4px); border-top: 1px solid rgba(255, 255, 255, .16); }
+.menu-profil strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.menu-profil span { color: #b9c9e0; }
 
 .page { flex: 1; min-width: 0; padding: 2rem 2.5rem 3rem; }
 .page main { max-width: 1160px; }
@@ -83,7 +88,16 @@ h2, h2.h5 { font-size: 1.5rem; }
 .barre-mobile { display: none; }
 
 @media (min-width: 992px) {
-  .menu { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .menu { position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a6fa5 var(--montant); }
+}
+/* Petit écran en hauteur : menu plus serré, pour éviter de le faire défiler */
+@media (min-width: 992px) and (max-height: 660px) {
+  .menu-contenu { padding: 1rem 0 .5rem; }
+  .marque { padding-bottom: .875rem; }
+  .menu-lien { padding-top: .3rem; padding-bottom: .3rem; }
+  .menu-liens + .menu-liens { margin-top: .5rem; padding-top: .5rem; }
+  .menu-compte { padding-top: .5rem; }
+  .menu-profil { margin-bottom: .25rem; padding-top: .5rem; }
 }
 @media (max-width: 991.98px) {
   .app { display: block; }
@@ -126,6 +140,7 @@ h2, h2.h5 { font-size: 1.5rem; }
 .form-label { font-weight: 500; }
 .form-control:focus, .form-select:focus { border-color: var(--montant-clair); box-shadow: 0 0 0 3px rgba(29, 78, 148, .25); }
 a:focus-visible, .btn:focus-visible { outline: 3px solid var(--lisse); outline-offset: 2px; box-shadow: none; }
+.menu-lien:focus-visible { outline: 3px solid var(--lisse); outline-offset: -3px; }
 
 .filtres { display: flex; flex-wrap: wrap; gap: .5rem; }
 .filtres .form-control { flex: 1 1 260px; width: auto; }
@@ -134,6 +149,24 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--lisse); outline-o
 /* 4. Panneaux et tableaux */
 .panneau { background: #fff; border: 1px solid var(--trait); border-radius: 6px; }
 form.panneau { padding: 1.5rem; }
+
+/* Fiche : explication à gauche, formulaire sur deux colonnes à droite */
+.fiche { display: grid; grid-template-columns: 280px 1fr; overflow: hidden; }
+.fiche-aide { padding: 1.75rem; background: #e3eaf3; border-right: 1px solid var(--trait); }
+.fiche-aide h2 { margin-bottom: .75rem; font-size: 1.375rem; color: var(--montant); }
+.fiche-aide p { margin-bottom: .625rem; }
+.fiche form { padding: 1.75rem; }
+.champs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+.champs .large, .champs [data-valmsg-summary] { grid-column: 1 / -1; }
+.validation-summary-valid { display: none; }
+@media (max-width: 991.98px) {
+  .fiche { grid-template-columns: 1fr; }
+  .fiche-aide { padding: 1.25rem 1.5rem; border-right: 0; border-bottom: 1px solid var(--trait); }
+}
+@media (max-width: 575.98px) {
+  .champs { grid-template-columns: 1fr; }
+  .fiche form { padding: 1.5rem; }
+}
 
 .table { --bs-table-bg: transparent; --bs-table-color: var(--encre); margin-bottom: 0; }
 .table > :not(caption) > * > * { padding: .75rem 1rem; }

@@ -3,15 +3,17 @@
     ViewData["Title"] = "Ajouter un client";
 }
 
-<div class="row">
-    <div class="col-md-8 col-lg-6">
-        <h1 class="h3 mb-3">Ajouter un client</h1>
-        <form asp-action="Create" method="post" class="panneau">
+<h1 class="h3 mb-3">Ajouter un client</h1>
+
+<div class="fiche panneau">
+    <partial name="_Aide" />
+    <form asp-action="Create" method="post">
+        <div class="champs">
             <partial name="_Form" />
-            <button type="submit" class="btn btn-primary">Ajouter</button>
-            <a asp-action="Index" class="btn btn-link">Annuler</a>
-        </form>
-    </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+        <a asp-action="Index" class="btn btn-link">Annuler</a>
+    </form>
 </div>
 
 @section Scripts {
