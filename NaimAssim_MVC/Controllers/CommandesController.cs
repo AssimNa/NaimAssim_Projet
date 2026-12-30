@@ -63,12 +63,7 @@ public class CommandesController : Controller
     [HttpGet]
     public async Task<IActionResult> Details(int id)
     {
-        var commande = await _context.Commandes
-            .Include(c => c.Client)
-            .Include(c => c.Utilisateur)
-            .Include(c => c.LignesCommande).ThenInclude(l => l.Produit)
-            .AsNoTracking()
-            .FirstOrDefaultAsync(c => c.Id == id);
+        var commande = await TrouverAsync(id);
         if (commande == null) return NotFound();
 
         ViewBag.Produits = await _context.Produits
@@ -76,6 +71,22 @@ public class CommandesController : Controller
             .OrderBy(p => p.Nom)
             .Select(p => new SelectListItem($"{p.Nom} (stock : {p.QuantiteStock})", p.Id.ToString()))
             .ToListAsync();
+        return View(commande);
+    }
+
+    // Facture à imprimer
+    [HttpGet]
+    public async Task<IActionResult> Facture(int id)
+    {
+        var commande = await TrouverAsync(id);
+        if (commande == null) return NotFound();
+
+        if (commande.LignesCommande.Count == 0)
+        {
+            TempData["Erreur"] = "Ajoutez un produit avant d'afficher la facture.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
         return View(commande);
     }
 
@@ -102,6 +113,15 @@ public class CommandesController : Controller
         else TempData["Erreur"] = erreur;
         return RedirectToAction(nameof(Index));
     }
+
+    // La commande avec son client, son utilisateur et ses produits
+    private Task<Commande?> TrouverAsync(int id) =>
+        _context.Commandes
+            .Include(c => c.Client)
+            .Include(c => c.Utilisateur)
+            .Include(c => c.LignesCommande).ThenInclude(l => l.Produit)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == id);
 
     private async Task ChargerClientsAsync() =>
         ViewBag.Clients = new SelectList(await _context.Clients.OrderBy(c => c.Nom).ToListAsync(), "Id", "Nom");

@@ -69,4 +69,10 @@ else
     </div>
 }
 
-<a asp-action="Index" class="btn btn-outline-secondary mt-4">Retour aux commandes</a>
+<div class="d-flex gap-2 mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary">Retour aux commandes</a>
+    @if (Model.LignesCommande.Count > 0)
+    {
+        <a asp-action="Facture" asp-route-id="@Model.Id" class="btn btn-primary">Voir la facture</a>
+    }
+</div>

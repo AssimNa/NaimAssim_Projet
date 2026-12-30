@@ -181,3 +181,23 @@ form.panneau { padding: 1.5rem; }
   .connexion-rayon .marque { padding: 1.25rem 2rem; font-size: 1.75rem; }
   .connexion-rayon svg { display: none; }
 }
+
+/* 8. Facture */
+.facture { max-width: 800px; padding: 2.5rem; overflow-x: auto; }
+.facture-entete { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 4px solid var(--lisse); }
+.facture-entete p { margin: .25rem 0 0; }
+.facture-entete strong { font-family: "Barlow Condensed", sans-serif; font-size: 1.5rem; color: var(--montant); }
+.facture h2 { font-size: 1.25rem; }
+@media (max-width: 575.98px) { .facture { padding: 1.25rem; } }
+
+/* À l'impression : seulement la page, sans le menu ni les boutons */
+@media print {
+  @page { size: A4; margin: 15mm; }
+  body { background: #fff; }
+  .menu, .barre-mobile, .alert, .sans-impression { display: none !important; }
+  .app { display: block; }
+  .page { padding: 0; }
+  .facture { max-width: none; padding: 0; border: 0; overflow: visible; }
+  .facture-entete { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .facture tr { break-inside: avoid; }
+}

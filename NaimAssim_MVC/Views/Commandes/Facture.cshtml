@@ -1,0 +1,65 @@
+﻿@model Commande
+@{
+    ViewData["Title"] = $"Facture N° {Model.Id}";
+}
+
+<div class="d-flex gap-2 mb-4 sans-impression">
+    <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Retour à la commande</a>
+</div>
+
+<article class="facture panneau">
+    <header class="facture-entete">
+        <div>
+            <h1>Facture N° @Model.Id</h1>
+            <p>Date : @Model.DateCommande.ToString("dd/MM/yyyy")</p>
+        </div>
+        <strong>Gestion de Stock</strong>
+    </header>
+
+    <section class="mb-4">
+        <h2>Client</h2>
+        <p class="mb-0">@Model.Client?.Nom</p>
+        @if (!string.IsNullOrEmpty(Model.Client?.Adresse))
+        {
+            <p class="mb-0">@Model.Client.Adresse</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Client?.Telephone))
+        {
+            <p class="mb-0">@Model.Client.Telephone</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Client?.Email))
+        {
+            <p class="mb-0">@Model.Client.Email</p>
+        }
+    </section>
+
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Référence</th><th>Produit</th><th class="text-end">Prix</th>
+                <th class="text-end">Quantité</th><th class="text-end">Sous-total</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var l in Model.LignesCommande)
+        {
+            <tr>
+                <td>@l.Produit?.Reference</td>
+                <td>@l.Produit?.Nom</td>
+                <td class="text-end text-nowrap">@l.PrixUnitaire.ToString("N2") DH</td>
+                <td class="text-end">@l.Quantite</td>
+                <td class="text-end text-nowrap">@((l.Quantite * l.PrixUnitaire).ToString("N2")) DH</td>
+            </tr>
+        }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4" class="text-end">Total</th>
+                <th class="text-end text-nowrap">@Model.Total.ToString("N2") DH</th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p class="text-muted mt-4 mb-0">Commande enregistrée par @Model.Utilisateur?.NomComplet</p>
+</article>
