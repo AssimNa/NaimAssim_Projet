@@ -16,13 +16,23 @@ public class ProduitsController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult> Index(string? recherche)
+    public async Task<IActionResult> Index(string? recherche, int? categorieId)
     {
         var requete = _context.Produits.Include(p => p.Categorie).Include(p => p.Fournisseur).AsNoTracking();
         if (!string.IsNullOrWhiteSpace(recherche))
             requete = requete.Where(x => x.Nom.Contains(recherche) || x.Reference.Contains(recherche));
 
+        // Si une catégorie est choisie, on garde seulement ses produits
+        if (categorieId != null)
+            requete = requete.Where(x => x.CategorieId == categorieId);
+
         ViewData["Recherche"] = recherche;
+        ViewData["Filtre"] = !string.IsNullOrWhiteSpace(recherche) || categorieId != null;
+
+        // Liste déroulante, avec la catégorie choisie déjà sélectionnée
+        ViewBag.Categories = new SelectList(
+            await _context.Categories.OrderBy(c => c.Nom).ToListAsync(), "Id", "Nom", categorieId);
+
         return View(await requete.OrderBy(x => x.Nom).ToListAsync());
     }
 
